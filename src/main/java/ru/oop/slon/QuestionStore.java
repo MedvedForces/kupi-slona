@@ -1,3 +1,5 @@
+package ru.oop.slon;
+
 public class QuestionStore {
     private final String greetingQuestion;
     private final String teasingQuestion;

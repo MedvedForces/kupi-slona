@@ -1,3 +1,5 @@
+package ru.oop.slon;
+
 import java.util.Scanner;
 
 public class SlonCli {
@@ -5,16 +7,12 @@ public class SlonCli {
         Slon slon = new Slon();
         System.out.println(slon.greeting());
         Scanner scanner = new Scanner(System.in);
-        while (true) {
+        while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
             if (slon.isExitCommand(line)) {
                 return;
             }
 
-            if (!line.isEmpty()) {
-                System.out.println();
-            }
-            
             System.out.println(slon.respond(line));
         }
     }

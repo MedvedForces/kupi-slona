@@ -1,6 +1,7 @@
+package ru.oop.slon;
+
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -16,10 +17,14 @@ class SlonTest {
     }
 
     @Test
-    void helpCommandReturnsGreeting() {
+    void helpCommandListsAvailableCommands() {
         Slon slon = new Slon();
 
-        assertEquals(slon.greeting(), slon.respond("\\help"));
+        String help = slon.respond("\\help");
+
+        assertTrue(help.contains("\\help"));
+        assertTrue(help.contains("\\exit"));
+        assertFalse(help.equals(slon.greeting()));
     }
 
     @Test
